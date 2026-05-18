@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@100..800&display=swap');
+
+/* ==================== 1. Light Mode Design Tokens ==================== */
+:root,
+[data-theme='light'] {
+  --primary: #C8102E; /* Crimson Red */
+  --primary-hover: #A60F26;
+  --accent-gold: #D4AF37; /* Rich Gold */
+  --accent-gold-hover: #C5A028;
+  --bg-light: #f5f5f7; /* Clean Apple-style light grey */
+  --bg-white: rgba(255, 255, 255, 0.8); /* Clean white glass */
+  --bg-card: rgba(255, 250, 250, 0.75); /* Clean white card with a touch of rose/crimson */
+  --text-primary: #1c1c1e; /* High contrast dark grey text */
+  --text-secondary: #48484a;
+  --text-muted: #8e8e93;
+  --border: rgba(200, 16, 46, 0.1); /* Soft crimson border outline! */
+  --error: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.08);
+  --radius: 14px;
+}
+
+/* ==================== 2. Dark Mode Design Tokens ==================== */
+[data-theme='dark'] {
+  --bg-light: #070707; /* Ultra deep luxurious black */
+  --bg-white: rgba(10, 10, 10, 0.75); /* Charcoal glass */
+  --bg-card: rgba(20, 15, 16, 0.75); /* Charcoal black card with deep crimson undertone! */
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #888888;
+  --border: rgba(255, 255, 255, 0.05);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.7);
+}
+
+/* System preference fallback support */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-light: #070707;
+    --bg-white: rgba(10, 10, 10, 0.75);
+    --bg-card: rgba(20, 15, 16, 0.75);
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --text-muted: #888888;
+    --border: rgba(255, 255, 255, 0.05);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    'Cairo',
+    'Noto Kufi Arabic',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-light);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ==================== 3. Sleek Inputs & Dropdowns ==================== */
+input,
+select,
+textarea {
+  font-family: inherit;
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 0.75rem 1rem !important;
+  transition: all 0.3s ease !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+  backdrop-filter: blur(5px);
+}
+
+[data-theme='dark'] input,
+[data-theme='dark'] select,
+[data-theme='dark'] textarea {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #c8102e !important;
+  box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+  outline: none !important;
+}
+
+[data-theme='dark'] input:focus,
+[data-theme='dark'] select:focus,
+[data-theme='dark'] textarea:focus {
+  box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.35), inset 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* ==================== 4. Dynamic Glowing Background Blobs ==================== */
+.bg-blob {
+  position: fixed;
+  width: 55vw;
+  height: 55vw;
+  max-width: 700px;
+  max-height: 700px;
+  border-radius: 50%;
+  filter: blur(150px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floatBlob 25s infinite alternate ease-in-out;
+}
+
+.blob-crimson {
+  background: #c8102e;
+  top: -15%;
+  right: -15%;
+  animation-delay: 0s;
+}
+
+.blob-gold {
+  background: #d4af37;
+  bottom: -15%;
+  left: -15%;
+  animation-delay: -6s;
+}
+
+/* Dynamic opacities based on current theme to blend perfectly */
+[data-theme='light'] .bg-blob,
+:root:not([data-theme='dark']) .bg-blob {
+  opacity: 0.08;
+}
+
+[data-theme='dark'] .bg-blob {
+  opacity: 0.12;
+}
+
+@keyframes floatBlob {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(12%, 18%) scale(1.15);
+  }
+  100% {
+    transform: translate(-12%, -8%) scale(0.9);
+  }
+}
+
+/* ==================== 5. Dynamic Glowing Crimson Cards ==================== */
+.infra-card,
+.session-card,
+.webhook-card,
+.log-card,
+.metric-card,
+.card,
+.dashboard-card,
+.stats-card,
+.queue-stat-card,
+.empty-state-card,
+.quick-action-btn,
+.queue-actions button {
+  position: relative !important;
+  overflow: hidden !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-md) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Premium Gold/Crimson Gradient top indicator strip */
+.infra-card::before,
+.session-card::before,
+.webhook-card::before,
+.log-card::before,
+.metric-card::before,
+.card::before,
+.dashboard-card::before,
+.stats-card::before,
+.queue-stat-card::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 3px !important;
+  background: linear-gradient(90deg, #c8102e 0%, #d4af37 100%) !important;
+  opacity: 0.75 !important;
+  z-index: 10 !important;
+  transition: opacity 0.3s ease !important;
+}
+
+/* Crimson glow hover effects for Light and Dark Modes */
+.infra-card:hover,
+.session-card:hover,
+.webhook-card:hover,
+.log-card:hover,
+.metric-card:hover,
+.card:hover,
+.dashboard-card:hover,
+.stats-card:hover,
+.queue-stat-card:hover {
+  transform: translateY(-5px) !important;
+  border-color: rgba(200, 16, 46, 0.45) !important;
+}
+
+[data-theme='light'] .infra-card:hover,
+[data-theme='light'] .session-card:hover,
+[data-theme='light'] .webhook-card:hover,
+[data-theme='light'] .log-card:hover,
+[data-theme='light'] .metric-card:hover,
+[data-theme='light'] .card:hover,
+[data-theme='light'] .dashboard-card:hover,
+[data-theme='light'] .stats-card:hover,
+[data-theme='light'] .queue-stat-card:hover,
+:root:not([data-theme='dark']) .infra-card:hover,
+:root:not([data-theme='dark']) .session-card:hover,
+:root:not([data-theme='dark']) .webhook-card:hover,
+:root:not([data-theme='dark']) .log-card:hover,
+:root:not([data-theme='dark']) .metric-card:hover,
+:root:not([data-theme='dark']) .card:hover,
+:root:not([data-theme='dark']) .dashboard-card:hover,
+:root:not([data-theme='dark']) .stats-card:hover,
+:root:not([data-theme='dark']) .queue-stat-card:hover {
+  box-shadow: 0 12px 30px rgba(200, 16, 46, 0.08), 0 0 15px rgba(212, 175, 55, 0.03) !important;
+}
+
+[data-theme='dark'] .infra-card:hover,
+[data-theme='dark'] .session-card:hover,
+[data-theme='dark'] .webhook-card:hover,
+[data-theme='dark'] .log-card:hover,
+[data-theme='dark'] .metric-card:hover,
+[data-theme='dark'] .card:hover,
+[data-theme='dark'] .dashboard-card:hover,
+[data-theme='dark'] .stats-card:hover,
+[data-theme='dark'] .queue-stat-card:hover {
+  box-shadow: 0 16px 40px rgba(200, 16, 46, 0.18), 0 0 20px rgba(212, 175, 55, 0.08) !important;
+}
+
+/* Neon glow for connected status dots */
+.status-indicator.connected,
+.session-status.ready,
+.status-indicator.ready {
+  color: #22c55e !important;
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.6) !important;
+}
+
+.status-indicator.disconnected,
+.session-status.disconnected {
+  color: #ef4444 !important;
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.6) !important;
+}
+
+/* Gorgeous custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c8102e;
+}
